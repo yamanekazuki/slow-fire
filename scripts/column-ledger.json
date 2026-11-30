@@ -2,6 +2,17 @@
   "note": "読みもの自動コラムの生成台帳。backlog=テーマ在庫（上から順に消化。使い切ったら追記する）、entries=公開履歴。scripts/column-loop.mjs が自動追記する。ACADEMY(academy.html)の技術解説と重複しない読み物寄りのテーマを置くこと。",
   "entries": [
     {
+      "date": "2026-12-01",
+      "title": "連絡が途切れたあの人と、もう一度。火が結び直してくれる縁の話",
+      "slug": "fire-reconnects-drifted-ties",
+      "theme": "疎遠な縁を結び直す場",
+      "backlogId": null,
+      "category": "哲学",
+      "score": 88,
+      "rounds": 1,
+      "uncertainties": []
+    },
+    {
       "date": "2026-11-27",
       "title": "差し飲みには誘わないけど、BBQには呼べる。その距離の人の話",
       "slug": "not-close-enough-for-drinks-but-right-for-a-bbq",
