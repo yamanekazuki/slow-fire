@@ -2,6 +2,19 @@
   "note": "読みもの自動コラムの生成台帳。backlog=テーマ在庫（上から順に消化。使い切ったら追記する）、entries=公開履歴。scripts/column-loop.mjs が自動追記する。ACADEMY(academy.html)の技術解説と重複しない読み物寄りのテーマを置くこと。",
   "entries": [
     {
+      "date": "2026-12-04",
+      "title": "一度食べてもらうより、一度焼いてもらう。火を手渡すという広げ方",
+      "slug": "handing-over-the-tongs-grows-the-circle",
+      "theme": "焼き手を増やすと輪が広がる",
+      "backlogId": null,
+      "category": "コミュニティ",
+      "score": 85,
+      "rounds": 1,
+      "uncertainties": [
+        "元原稿では焼き手になった知人を「石川に住んでいる友人」と具体的に記していましたが、公開読者ガードレール（メンバー呼び名以外の固有名詞を出さない）に沿って「遠くに住んでいる友人」と地名をぼかしました。地名を出してよい場合は戻してください。"
+      ]
+    },
+    {
       "date": "2026-12-01",
       "title": "連絡が途切れたあの人と、もう一度。火が結び直してくれる縁の話",
       "slug": "fire-reconnects-drifted-ties",
