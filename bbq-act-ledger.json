@@ -1,6 +1,6 @@
 {
   "meta": {
-    "rotation_total": 40,
+    "rotation_total": 42,
     "escalation_threshold": 10,
     "max_act_batch": 8,
     "focus": {}
@@ -858,8 +858,14 @@
       "dispatch_error": null,
       "effect_metric": "GA4 28日UU 前後比較",
       "effect_check_due": "2026-12-07",
-      "effect": null,
-      "status": "in_progress",
+      "effect": {
+        "checked": "2026-12-07",
+        "uu_after": [
+          255
+        ],
+        "lit": true
+      },
+      "status": "closed_effective",
       "uu_before": 269
     },
     {
@@ -880,6 +886,44 @@
       "effect": null,
       "status": "dispatch_failed",
       "uu_before": 72
+    },
+    {
+      "turn": 41,
+      "date": "2026-12-07",
+      "countermeasure": "CM-CONTENT-BOOST",
+      "targets": [
+        "shop"
+      ],
+      "trigger": "28日UU 255 < 目標 10000・乖離大",
+      "action": "yamanekazuki/slow-fire blog-improvement.yml をdispatch",
+      "auto": true,
+      "llm_used": false,
+      "dispatch_ok": true,
+      "dispatch_error": null,
+      "effect_metric": "GA4 28日UU 前後比較",
+      "effect_check_due": "2026-12-14",
+      "effect": null,
+      "status": "in_progress",
+      "uu_before": 255
+    },
+    {
+      "turn": 42,
+      "date": "2026-12-07",
+      "countermeasure": "CM-CONTENT-BOOST",
+      "targets": [
+        "yoron"
+      ],
+      "trigger": "28日UU 84 < 目標 10000・乖離大",
+      "action": "yamanekazuki/yoron-bbq generate-blog.yml をdispatch",
+      "auto": true,
+      "llm_used": false,
+      "dispatch_ok": false,
+      "dispatch_error": "dispatch 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/actions/workflows#create-a-workflow-dispatch-event\",\"status\":\"404\"}",
+      "effect_metric": "GA4 28日UU 前後比較",
+      "effect_check_due": "2026-12-14",
+      "effect": null,
+      "status": "dispatch_failed",
+      "uu_before": 84
     }
   ],
   "reserved": []
