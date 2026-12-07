@@ -2,6 +2,20 @@
   "note": "読みもの自動コラムの生成台帳。backlog=テーマ在庫（上から順に消化。使い切ったら追記する）、entries=公開履歴。scripts/column-loop.mjs が自動追記する。ACADEMY(academy.html)の技術解説と重複しない読み物寄りのテーマを置くこと。",
   "entries": [
     {
+      "date": "2026-12-08",
+      "title": "ほどよく隔てられた場所だと、火を囲む肩の力が抜けるんですよね",
+      "slug": "a-half-enclosed-spot-lets-you-relax",
+      "theme": "半個室のほどよい隔たりが安心を生む",
+      "backlogId": null,
+      "category": "コミュニティ",
+      "score": 86,
+      "rounds": 1,
+      "uncertainties": [
+        "エピソードの出典となった屋上BBQ場は素材Cに実名が記載されていたが、固有名詞を出さないガードレールに従い「ある屋上のバーベキュー場」と一般化した",
+        "拡張部分（情景描写・火を囲む行為の意味の深掘り・場所えらびの補足）は元原稿の論旨の範囲内で肉付けしたもので、新たな具体的エピソードや数値は加えていない"
+      ]
+    },
+    {
       "date": "2026-12-04",
       "title": "一度食べてもらうより、一度焼いてもらう。火を手渡すという広げ方",
       "slug": "handing-over-the-tongs-grows-the-circle",
