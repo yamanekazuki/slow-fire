@@ -123,7 +123,7 @@
   </url>
   <url>
     <loc>https://yoron-bbq.com/spice.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -384,6 +384,12 @@
   <url>
     <loc>https://yoron-bbq.com/blog/2026-12-08-a-half-enclosed-spot-lets-you-relax.html</loc>
     <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yoron-bbq.com/spice/2026-12-10-bbq-spice-hall-powder-arabiki-chigai-tsukaiwake.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
