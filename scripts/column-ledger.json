@@ -2,6 +2,17 @@
   "note": "読みもの自動コラムの生成台帳。backlog=テーマ在庫（上から順に消化。使い切ったら追記する）、entries=公開履歴。scripts/column-loop.mjs が自動追記する。ACADEMY(academy.html)の技術解説と重複しない読み物寄りのテーマを置くこと。",
   "entries": [
     {
+      "date": "2026-12-11",
+      "title": "全員が初対面だった日に、いちばん輪がととのった話",
+      "slug": "strangers-only-makes-the-best-circle",
+      "theme": "初対面だけの会が輪になる",
+      "backlogId": null,
+      "category": "コミュニティ",
+      "score": 87,
+      "rounds": 1,
+      "uncertainties": []
+    },
+    {
       "date": "2026-12-08",
       "title": "ほどよく隔てられた場所だと、火を囲む肩の力が抜けるんですよね",
       "slug": "a-half-enclosed-spot-lets-you-relax",
