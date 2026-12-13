@@ -399,4 +399,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://yoron-bbq.com/american-bbq.html</loc>
+  </url>
 </urlset>
