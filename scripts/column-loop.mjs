@@ -580,7 +580,16 @@ async function main() {
       log(`⚠️ 要確認: ${MAX_FIX}回の改善でも合格点に届きませんでした（最高${bestScore}点）。見送りはせず最高得点版を公開します。`);
       break;
     }
-    article = normalize(parseJSON(askClaude(buildFixPrompt(article, grade)), "改善"));
+    // 2026-12-17 改善stepでclaudeが非JSON(地の文)を返すとparseJSONがthrow→loop全体がcrashし
+    // 週のコラムが未公開になっていた(12/14実害)。見送り禁止ゆえ、1回だけ再試行し、
+    // それでも非JSONなら最高得点版を公開して抜ける(全滅より部分更新・publish-until-passの精神)。
+    let fixed = null;
+    for (let t = 0; t < 2 && !fixed; t++) {
+      try { fixed = normalize(parseJSON(askClaude(buildFixPrompt(article, grade)), "改善")); }
+      catch (e) { if (e.claudeUnavailable) throw e; log(`改善${i}の応答が非JSON(${t === 0 ? "再試行" : "最高得点版を公開"}): ${e.message}`); }
+    }
+    if (!fixed) break;
+    article = fixed;
   }
   article = best;
 
