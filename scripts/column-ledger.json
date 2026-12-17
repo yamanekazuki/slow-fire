@@ -2,6 +2,17 @@
   "note": "読みもの自動コラムの生成台帳。backlog=テーマ在庫（上から順に消化。使い切ったら追記する）、entries=公開履歴。scripts/column-loop.mjs が自動追記する。ACADEMY(academy.html)の技術解説と重複しない読み物寄りのテーマを置くこと。",
   "entries": [
     {
+      "date": "2026-12-18",
+      "title": "同じ食材なのに、味が揃わない。それがいちばんの会話の火種なんですよね",
+      "slug": "mismatched-seasoning-is-the-best-icebreaker",
+      "theme": "味を揃えないと会話が生まれる",
+      "backlogId": null,
+      "category": "哲学",
+      "score": 86,
+      "rounds": 1,
+      "uncertainties": []
+    },
+    {
       "date": "2026-12-11",
       "title": "全員が初対面だった日に、いちばん輪がととのった話",
       "slug": "strangers-only-makes-the-best-circle",
