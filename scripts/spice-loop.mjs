@@ -102,6 +102,14 @@ function parseJSON(out, what) {
   if (s < 0 || e < 0) throw new Error(`${what}: JSONが見つからない`);
   return JSON.parse(raw.slice(s, e + 1));
 }
+// 2026-12-26 生成/検査stepでclaudeが非JSON(地の文・途中切れ)を返すとparseJSONがthrow→loop全体が
+// crash＋🚨誤DMになり週の記事が未公開になっていた(12/24実害・生成step line479)。改善stepは12/23に
+// 防御済みだったが生成/検査の入口が横展開漏れ。1回だけ再試行し、再試行も非JSONなら呼び出し側で処理。
+function parseJSONRetry(promptFn, what) {
+  try { return parseJSON(promptFn(), what); }
+  catch (e) { if (e.claudeUnavailable) throw e; }
+  return parseJSON(promptFn(), what); // 2回目もなお非JSONならthrow(呼び出し側がskip/score0で処理)
+}
 
 // ---------- 検索需要の機械収集（LLM不使用） ----------
 const SPICE_WORDS = ["スパイス", "ラブ", "rub", "調味", "シーズニング", "胡椒", "こしょう", "ハーブ",
@@ -475,8 +483,14 @@ async function main() {
   const source = fs.readFileSync(SOURCE_MD, "utf8");
   const ctx = { backlogTheme, gsc, suggests, source, pastThemes };
 
-  // 1) 生成
-  let article = normalize(parseJSON(askClaude(buildGeneratePrompt(ctx)), "生成"));
+  // 1) 生成（2026-12-26 非JSON応答で全体crashせず2回再試行→なお非JSONなら今週は静かに見送り）
+  let article;
+  try { article = normalize(parseJSONRetry(() => askClaude(buildGeneratePrompt(ctx)), "生成")); }
+  catch (e) {
+    if (e.claudeUnavailable) throw e;
+    log(`生成の応答が非JSON(2回)で今週は見送り: ${e.message}`);
+    const err = new Error(`生成が非JSON(${e.message})`); err.claudeUnavailable = "gen-nonjson"; throw err;
+  }
   log(`生成: 「${article.title}」 slug=${article.slug} クエリ=${article.target_query}`);
 
   // 2) 品質ゲート → NGなら最大4回改善（見送り禁止）
@@ -489,7 +503,9 @@ async function main() {
       grade = { score: 0, pass: false, issues: mech.issues, fix_hint: mech.issues.join(" / ") };
       log(`検査${i}: 機械検査NG — ${mech.issues.join(" / ")}`);
     } else {
-      grade = parseJSON(askClaude(buildGradePrompt(article)), "検査");
+      // 2026-12-26 検査応答が非JSONでも全体crashさせず score0扱いで改善ループへ回す
+      try { grade = parseJSONRetry(() => askClaude(buildGradePrompt(article)), "検査"); }
+      catch (e) { if (e.claudeUnavailable) throw e; log(`検査${i}の応答が非JSON→score0で改善へ: ${e.message}`); grade = { score: 0, pass: false, issues: ["検査応答が非JSON"], fix_hint: "" }; }
       log(`検査${i}: score=${grade.score} pass=${grade.pass}${grade.issues?.length ? " — " + grade.issues.join(" / ") : ""}`);
     }
     const score = Number(grade.score) || 0;

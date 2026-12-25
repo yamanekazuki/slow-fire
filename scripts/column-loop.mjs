@@ -95,6 +95,13 @@ function parseJSON(out, what) {
   if (s < 0 || e < 0) throw new Error(`${what}: JSONが見つからない`);
   return JSON.parse(raw.slice(s, e + 1));
 }
+// 2026-12-26 生成/検査stepの非JSON応答でloop全体がcrash＋🚨誤DMになる横展開漏れ(spice 12/24実害と同型)。
+// 改善stepは12/17に防御済みだったが生成/検査の入口が未防御。1回だけ再試行し、再試行も非JSONなら呼び出し側で処理。
+function parseJSONRetry(promptFn, what) {
+  try { return parseJSON(promptFn(), what); }
+  catch (e) { if (e.claudeUnavailable) throw e; }
+  return parseJSON(promptFn(), what);
+}
 
 // ---------- ネタ元の収集 ----------
 function readIf(p, limit = 12000) {
@@ -556,8 +563,14 @@ async function main() {
   };
   log(`素材: philosophy=${ctx.philosophy.length}字 slowfire=${ctx.slowfire.length}字 memo=${ctx.memo.length}字 既出=${ledger.entries.length + posts.length}本`);
 
-  // 1) 生成
-  let article = normalize(parseJSON(askClaude(buildGeneratePrompt(ctx)), "生成"));
+  // 1) 生成（2026-12-26 非JSON応答で全体crashせず2回再試行→なお非JSONなら今週は静かに見送り）
+  let article;
+  try { article = normalize(parseJSONRetry(() => askClaude(buildGeneratePrompt(ctx)), "生成")); }
+  catch (e) {
+    if (e.claudeUnavailable) throw e;
+    log(`生成の応答が非JSON(2回)で今週は見送り: ${e.message}`);
+    const err = new Error(`生成が非JSON(${e.message})`); err.claudeUnavailable = "gen-nonjson"; throw err;
+  }
   log(`生成: 「${article.title}」 slug=${article.slug}`);
 
   // 2) 品質ゲート（機械検査 + 自己検査）→ NGなら最大4回改善（見送りはしない）
@@ -570,7 +583,9 @@ async function main() {
       grade = { score: 0, pass: false, issues: mech.issues, fix_hint: mech.issues.join(" / ") };
       log(`検査${i}: 機械検査NG — ${mech.issues.join(" / ")}`);
     } else {
-      grade = parseJSON(askClaude(buildGradePrompt(article)), "検査");
+      // 2026-12-26 検査応答が非JSONでも全体crashさせず score0扱いで改善ループへ回す
+      try { grade = parseJSONRetry(() => askClaude(buildGradePrompt(article)), "検査"); }
+      catch (e) { if (e.claudeUnavailable) throw e; log(`検査${i}の応答が非JSON→score0で改善へ: ${e.message}`); grade = { score: 0, pass: false, issues: ["検査応答が非JSON"], fix_hint: "" }; }
       log(`検査${i}: score=${grade.score} pass=${grade.pass}${grade.issues?.length ? " — " + grade.issues.join(" / ") : ""}`);
     }
     const score = Number(grade.score) || 0;
