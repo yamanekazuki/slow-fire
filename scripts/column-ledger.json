@@ -2,6 +2,19 @@
   "note": "読みもの自動コラムの生成台帳。backlog=テーマ在庫（上から順に消化。使い切ったら追記する）、entries=公開履歴。scripts/column-loop.mjs が自動追記する。ACADEMY(academy.html)の技術解説と重複しない読み物寄りのテーマを置くこと。",
   "entries": [
     {
+      "date": "2026-12-29",
+      "title": "島の名を冠するのに、島の食材は条件にしない。そう決めた理由",
+      "slug": "the-island-name-but-not-the-island-ingredients",
+      "theme": "島の食材を定義に入れない理由",
+      "backlogId": null,
+      "category": "哲学",
+      "score": 88,
+      "rounds": 1,
+      "uncertainties": [
+        "名前の着想として素材に「北方ラーメン的」「北海道ラーメン」と表記ゆれがあり、特定のご当地ラーメン名を断定できなかったため、本文では一般化して「ご当地の名前と料理をくっつけて呼ぶ文化」と記述した"
+      ]
+    },
+    {
       "date": "2026-12-25",
       "title": "BBQは、スーパーの通路で始まっているんですよね",
       "slug": "the-bbq-begins-in-the-supermarket-aisle",
