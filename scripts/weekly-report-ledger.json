@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-21",
-  "members": 32,
-  "line": 28,
+  "date": "2026-12-28",
+  "members": 34,
+  "line": 30,
   "roles": {
-    "fan": 16,
-    "pitmaster": 11,
+    "fan": 17,
+    "pitmaster": 12,
     "ambassador": 2,
     "sommelier": 3
   },
@@ -15,7 +15,7 @@
     "531-02": 7,
     "2026-11-22": 16
   },
-  "pv": 31,
-  "users": 24,
+  "pv": 120,
+  "users": 48,
   "bbqThisYear": 11
 }
